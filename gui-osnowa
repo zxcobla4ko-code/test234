@@ -16,9 +16,6 @@ local TS        = game:GetService("TweenService")
 
 --==================== ВСПОМОГАТЕЛЬНОЕ ====================
 local Tween   = TS.Create
-local Pause   = TweenSvc.Pause
-local Play    = TweenSvc.Play
-local Cancel  = TweenSvc.Cancel
 
 local function new(instance, props)
 	local obj = Instance.new(instance)
@@ -43,9 +40,7 @@ local tweenRegistry = {}
 local function killTweens(guiObj)
 	if tweenRegistry[guiObj] then
 		for _, t in pairs(tweenRegistry[guiObj]) do
-			task.spawn(function()
-				pcall(Cancel, t)
-			end)
+			pcall(function() t:Cancel() end)
 		end
 		tweenRegistry[guiObj] = nil
 	end
